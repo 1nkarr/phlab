@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Электрическое поле: покажи направление</title>
+<title>Электр өрісі: бағытты көрсет</title>
 <style>
   body { margin:0; background:#111; overflow:hidden; font-family:sans-serif; }
   canvas { width:100vw; height:100vh; display:block; }
@@ -18,16 +18,16 @@
 <canvas id="c"></canvas>
 
 <div id="start" class="overlay">
-  <h2>Покажи рукой направление силовой линии поля в точке, где стоит персонаж</h2>
-  <p>Встань так, чтобы были видны голова, плечи и руки.<br>
-     Вытяни руку в нужную сторону и держи 1 секунду.</p>
-  <button id="btn">Начать</button>
+  <h2>Персонаж тұрған нүктедегі өріс күш сызығының бағытын қолыңмен көрсет</h2>
+  <p>Басың, иықтарың және қолдарың көрінетіндей тұр.<br>
+     Қолыңды керекті бағытқа соз да, 1 секунд ұстап тұр.</p>
+  <button id="btn">Бастау</button>
 </div>
 
 <div id="end" class="overlay">
   <h1 id="score"></h1>
   <ul id="list"></ul>
-  <button onclick="location.reload()">Ещё раз</button>
+  <button onclick="location.reload()">Қайтадан</button>
 </div>
 
 <script type="module">
@@ -54,7 +54,7 @@ const results = [];
 // ---------- запуск ----------
 document.getElementById("btn").onclick = async () => {
   const btn = document.getElementById("btn");
-  btn.textContent = "Загрузка...";
+  btn.textContent = "Жүктелуде...";
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: "user" }, audio: false });
@@ -70,7 +70,7 @@ document.getElementById("btn").onclick = async () => {
       runningMode: "VIDEO", numPoses: 1
     });
   } catch (e) {
-    btn.textContent = "Ошибка: " + e.message; return;
+    btn.textContent = "Қате: " + e.message; return;
   }
   document.getElementById("start").style.display = "none";
   newTask();
@@ -99,11 +99,11 @@ function finishTask(ok) {
 
 function endGame() {
   finished = true;
-  document.getElementById("score").textContent = `Результат: ${score} из ${ROUNDS}`;
+  document.getElementById("score").textContent = `Нәтиже: ${score} / ${ROUNDS}`;
   const list = document.getElementById("list");
   results.forEach(r => {
     const li = document.createElement("li");
-    li.textContent = `Задание ${r.n} (заряд ${r.sign > 0 ? "+" : "−"}): ${r.ok ? "верно ✅" : "неверно ❌"}`;
+    li.textContent = `${r.n}-тапсырма (заряд ${r.sign > 0 ? "+" : "−"}): ${r.ok ? "дұрыс ✅" : "бұрыс ❌"}`;
     list.appendChild(li);
   });
   document.getElementById("end").style.display = "flex";
@@ -163,7 +163,7 @@ function frame() {
       drawArrow(wrist.x, wrist.y, userAngle, 70, "#ffd600");
     }
   } else {
-    text("Встань так, чтобы тебя было видно", cw / 2, ch - 40, "#ff8a80");
+    text("Өзің көрінетіндей тұр", cw / 2, ch - 40, "#ff8a80");
   }
 
   // ---------- логика ----------
@@ -180,11 +180,11 @@ function frame() {
     const p = holdStart ? Math.min(1, (now - holdStart) / HOLD) : 0;
     ctx.fillStyle = "#fff3"; ctx.fillRect(cw * 0.2, 60, cw * 0.6, 12);
     ctx.fillStyle = "#4caf50"; ctx.fillRect(cw * 0.2, 60, cw * 0.6 * p, 12);
-    text(`Задание ${round + 1} из ${ROUNDS}   Баллы: ${score}`, cw / 2, 35, "#fff");
-    text("Покажи направление силовой линии поля в точке P", cw / 2, ch - 20, "#fff", 16);
+    text(`${round + 1}-тапсырма / ${ROUNDS}   Ұпай: ${score}`, cw / 2, 35, "#fff");
+    text("P нүктесіндегі өріс күш сызығының бағытын көрсет", cw / 2, ch - 20, "#fff", 16);
   } else { // reveal
     drawArrow(C.x, C.y, task.expected, 110, "#00e676");
-    text(lastOk ? "Верно! ✅" : "Неверно ❌ (зелёная стрелка — правильное направление)",
+    text(lastOk ? "Дұрыс! ✅" : "Бұрыс ❌ (жасыл көрсеткі дұрыс бағытты көрсетеді)",
          cw / 2, 50, lastOk ? "#00e676" : "#ff5252", 22);
     if (now - revealStart > REVEAL) {
       round++;
